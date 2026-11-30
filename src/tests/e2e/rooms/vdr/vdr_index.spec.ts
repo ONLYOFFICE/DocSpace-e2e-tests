@@ -64,10 +64,6 @@ test.describe("VDR room: index", () => {
       await vdr.clickReorderIndex();
     });
 
-    await test.step("Apply reordered index", async () => {
-      await vdr.clickApplyIndex();
-    });
-
     await test.step("Verify indices are sequential (1, 2)", async () => {
       await vdr.expectIndexValue(0, "1");
       await vdr.expectIndexValue(1, "2");

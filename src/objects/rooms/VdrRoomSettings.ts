@@ -27,7 +27,6 @@ const VDR_WATERMARK_POSITION = "virtual_data_room_watermark_position_combobox";
 
 // Edit index toolbar
 const INDEX_REORDER_BUTTON = "table_group_menu_item_reorder-index";
-const INDEX_SAVE_BUTTON = "table_group_menu_item_save-index";
 const INDEX_TOOLBAR = "table-group-menu";
 const REORDER_CONFIRM_BUTTON = "#create-room";
 
@@ -206,18 +205,8 @@ class VdrRoomSettings {
     await this.page.getByTestId(INDEX_REORDER_BUTTON).click();
     await expect(this.page.locator(REORDER_CONFIRM_BUTTON)).toBeVisible();
     await this.page.locator(REORDER_CONFIRM_BUTTON).click();
-  }
-
-  async clickApplyIndex() {
-    // Index reorder triggers a background DB sync that re-renders the
-    // group menu, detaching the Save button mid-click; retry the click
-    // as a whole until it lands. Per-attempt timeout is bumped from 5s
-    // to 10s (and the overall budget from 30s to 60s) because on a slow
-    // CI run the sync can re-fire more than once before it settles,
-    // leaving too few 5s attempts to land inside the old 30s window.
-    await expect(async () => {
-      await this.page.getByTestId(INDEX_SAVE_BUTTON).click({ timeout: 10000 });
-    }).toPass({ timeout: 60000 });
+    // Reorder is applied on confirm (PUT /rooms/{id}/reorder) and edit mode closes
+    await expect(this.page.getByTestId(INDEX_TOOLBAR)).toBeHidden();
   }
 
   async expectIndexValue(rowIndex: number, expectedValue: string) {
