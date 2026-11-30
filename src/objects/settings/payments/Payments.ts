@@ -190,10 +190,6 @@ export class Payments extends BasePage {
     return this.automaticPaymentsBlock.getByTestId("top_up_max_balance_input");
   }
 
-  get editAutoTopUpButton() {
-    return this.page.getByTestId("edit_auto_payment_button");
-  }
-
   get editAutoTopUpLink() {
     return this.page.getByTestId("auto_top_up_button");
   }
@@ -266,6 +262,11 @@ export class Payments extends BasePage {
   async enableAutomaticPayments() {
     await this.automaticPaymentsSwitch.click();
     await expect(this.automaticPaymentsSwitch.locator("input")).toBeChecked();
+    await expect(this.balanceGoesBelowInput).toBeVisible();
+  }
+
+  async openAutoTopUpDialog() {
+    await this.editAutoTopUpLink.click();
     await expect(this.balanceGoesBelowInput).toBeVisible();
   }
 

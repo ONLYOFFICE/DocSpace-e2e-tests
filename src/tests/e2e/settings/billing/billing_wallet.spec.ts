@@ -58,15 +58,11 @@ test.describe("Billing: Wallet", () => {
     });
 
     await test.step("Edit automatic payments", async () => {
-      await payments.editAutoTopUpLink.click();
-      await expect(payments.editAutoTopUpButton).toBeVisible();
-      await payments.editAutoTopUpButton.click();
+      await payments.openAutoTopUpDialog();
       await payments.fillAutomaticPaymentsData(150, 1000);
       await payments.saveAutomaticPayments();
 
-      await payments.editAutoTopUpLink.click();
-      await expect(payments.editAutoTopUpButton).toBeVisible();
-      await payments.editAutoTopUpButton.click();
+      await payments.openAutoTopUpDialog();
       await payments.fillAutomaticPaymentsData(70, 600);
       await payments.saveAutomaticPayments();
     });
