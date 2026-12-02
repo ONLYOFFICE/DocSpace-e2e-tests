@@ -59,7 +59,7 @@ test.describe("Email Checks", () => {
     test("Rename portal email notification", async ({ api, page, login }) => {
       const confirmLink = await getOwnerConfirmLink(api.portalDomain);
       const domainSuffix = api.portalDomain.replace(/^[^.]+/, "");
-      await page.goto(confirmLink, { waitUntil: "load" });
+      await login.activateEmailByLink(confirmLink);
       await login.loginToPortal();
       await customization.open();
 
@@ -103,7 +103,7 @@ test.describe("Email Checks", () => {
 
       await test.step("Confirm owner email and open Customization", async () => {
         const confirmLink = await getOwnerConfirmLink(api.portalDomain);
-        await page.goto(confirmLink, { waitUntil: "load" });
+        await login.activateEmailByLink(confirmLink);
         await login.loginToPortal();
         await customization.open();
       });
@@ -139,7 +139,7 @@ test.describe("Email Checks", () => {
       const confirmLink = await getOwnerConfirmLink(api.portalDomain);
       profile = new Profile(page);
 
-      await page.goto(confirmLink, { waitUntil: "load" });
+      await login.activateEmailByLink(confirmLink);
       await login.loginToPortal();
       await profile.open();
     });
@@ -172,7 +172,7 @@ test.describe("Email Checks", () => {
       const confirmLink = await getOwnerConfirmLink(api.portalDomain);
       deletion = new Deletion(page);
 
-      await page.goto(confirmLink, { waitUntil: "load" });
+      await login.activateEmailByLink(confirmLink);
       await login.loginToPortal();
       await deletion.open();
     });
@@ -217,7 +217,7 @@ test.describe("Email Checks", () => {
       const confirmLink = await getOwnerConfirmLink(api.portalDomain);
       contacts = new Contacts(page, api.portalDomain);
 
-      await page.goto(confirmLink, { waitUntil: "load" });
+      await login.activateEmailByLink(confirmLink);
       await login.loginToPortal();
       await contacts.open();
     });
@@ -365,7 +365,7 @@ test.describe("Email Checks", () => {
       const profile = new Profile(page);
       const newEmail = defaultOwnerEmail.replace("@", "+alias2@");
 
-      await page.goto(confirmLink, { waitUntil: "load" });
+      await login.activateEmailByLink(confirmLink);
       await login.loginToPortal();
       await profile.open();
 

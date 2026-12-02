@@ -165,39 +165,34 @@ test.describe("New Files Panel", () => {
       });
     });
 
-    test.fail(
-      "Mark as read removes New badge on file and Rooms badge [Bug 83552]",
-      async ({ page }) => {
-        const filesTable = new FilesTable(page);
+    // Bug 83552 (fixed). Opening a room clears its marks, so Mark as read is done from the Rooms list.
+    test("Mark as read removes Rooms badge and New badge on file", async ({
+      page,
+    }) => {
+      const filesTable = new FilesTable(page);
 
-        await test.step("Open room and verify New badge is visible on file in table", async () => {
-          await rooms.openRoom(ROOM_NAME);
-          await filesTable.expectNewBadgeVisible(FILE_NAME);
-        });
+      await test.step("Click Rooms badge to open panel", async () => {
+        await newFilesPanel.openByClickingRoomsBadge();
+        await newFilesPanel.expectVisible();
+      });
 
-        await test.step("Click Rooms badge to open panel", async () => {
-          await newFilesPanel.openByClickingRoomsBadge();
-          await newFilesPanel.expectVisible();
-        });
+      await test.step("Click Mark as read", async () => {
+        await newFilesPanel.clickMarkAsRead(FILE_NAME);
+      });
 
-        await test.step("Click Mark as read", async () => {
-          await newFilesPanel.clickMarkAsRead(FILE_NAME);
-        });
+      await test.step("Verify panel is no longer visible", async () => {
+        await newFilesPanel.expectNotVisible();
+      });
 
-        await test.step("Verify panel is no longer visible", async () => {
-          await newFilesPanel.expectNotVisible();
-        });
+      await test.step("Verify Rooms badge is gone", async () => {
+        await newFilesPanel.expectRoomsBadgeVisible(false);
+      });
 
-        await test.step("Verify New badge is gone from file in table", async () => {
-          await filesTable.expectNewBadgeNotVisible(FILE_NAME);
-        });
-
-        await test.step("Navigate to Rooms list and verify Rooms badge is gone", async () => {
-          await rooms.openWithoutEmptyCheck();
-          await newFilesPanel.expectRoomsBadgeVisible(false);
-        });
-      },
-    );
+      await test.step("Open room and verify New badge is gone from file", async () => {
+        await rooms.openRoom(ROOM_NAME);
+        await filesTable.expectNewBadgeNotVisible(FILE_NAME);
+      });
+    });
 
     test("Open location navigates into the room and keeps Rooms badge", async ({
       page,

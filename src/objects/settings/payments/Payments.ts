@@ -454,6 +454,12 @@ export class Payments extends BasePage {
     ).toBeVisible();
   }
 
+  async expectTransactionCount(text: string | RegExp, count: number) {
+    await expect(
+      this.page.locator(".table-container_row").filter({ hasText: text }),
+    ).toHaveCount(count);
+  }
+
   async expectTransactionHidden(text: string | RegExp) {
     await expect(
       this.page.locator(".table-container_row").filter({ hasText: text }),
