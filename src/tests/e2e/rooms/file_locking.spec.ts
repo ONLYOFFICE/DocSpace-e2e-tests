@@ -81,6 +81,9 @@ test.describe("File locking", () => {
       await myRooms.filesTable.contextMenu.clickOption(
         documentContextMenuOption.blockVersion,
       );
+      // Toasts cover the Info panel button, and hovering it pauses their auto-close.
+      await myRooms.checkToastMessage("File locked");
+      await myRooms.removeAllToast();
       await myRooms.infoPanel.open();
       await myRooms.filesTable.selectDocxFile();
       await myRooms.infoPanel.openTab("History");
@@ -92,6 +95,8 @@ test.describe("File locking", () => {
     await myRooms.filesTable.contextMenu.clickOption(
       documentContextMenuOption.blockVersion,
     );
+    await myRooms.checkToastMessage("File unlocked");
+    await myRooms.removeAllToast();
     await myRooms.infoPanel.open();
     await myRooms.filesTable.selectDocxFile();
     await myRooms.infoPanel.openTab("History");

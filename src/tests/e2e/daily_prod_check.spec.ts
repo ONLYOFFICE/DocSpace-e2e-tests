@@ -250,7 +250,7 @@ test.describe("Daily prod check", () => {
     test("Password change notification", async ({ page, api, login }) => {
       const confirmLink = await getOwnerConfirmLink(api.portalDomain);
       await createMailChecker().deleteAllMatchingEmails();
-      await page.goto(confirmLink, { waitUntil: "load" });
+      await login.activateEmailByLink(confirmLink);
       await login.loginToPortal();
 
       const profile = new Profile(page);

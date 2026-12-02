@@ -18,7 +18,7 @@ test.describe("Profile: Change password", () => {
     profile = new Profile(page);
     portalDomain = api.portalDomain;
 
-    await page.goto(confirmLink, { waitUntil: "load" });
+    await login.activateEmailByLink(confirmLink);
     await login.loginToPortal();
     await profile.open();
   });

@@ -4,6 +4,10 @@ import Services from "@/src/objects/settings/services/services";
 import { PaymentApi } from "@/src/api/payment";
 import Files from "@/src/objects/files/Files";
 import { Backup } from "@/src/objects/settings/backup/Backup";
+import { paymentsTab } from "@/src/utils/constants/settings";
+
+const BACKUP_TRANSACTION = /Backup/;
+const BACKUP_CHARGE = /Backup.*-US\$10\.00/;
 
 test.describe("Billing: Add-ons - Backup", () => {
   let services: Services;
@@ -69,6 +73,15 @@ test.describe("Billing: Add-ons - Backup", () => {
       await backup.createBackupInRoom();
       await backup.createAnotherBackupCopy();
       await backup.createAnotherBackupCopy();
+    });
+
+    await test.step("Only the billed backup is charged to the wallet", async () => {
+      const payments = services.payments;
+      await payments.open();
+      await payments.openTab(paymentsTab.wallet);
+      // 2 free backups are not charged, the 3rd costs US$10
+      await payments.expectTransactionCount(BACKUP_TRANSACTION, 1);
+      await payments.expectTransactionVisible(BACKUP_CHARGE);
     });
 
     await test.step("Verify report appears in My Documents", async () => {

@@ -79,8 +79,11 @@ test.describe("Login page", () => {
     });
   });
 
-  test("Zoom social button opens Zoom sign-in popup", async ({ page }) => {
-    await test.step("Click Zoom button and wait for popup", async () => {
+  test("Zoom social button in providers panel opens Zoom sign-in popup", async ({
+    page,
+  }) => {
+    await test.step("Open social providers panel and click Zoom button", async () => {
+      await login.openSocialPanel();
       const [popup] = await Promise.all([
         page.waitForEvent("popup"),
         login.zoomSocialButton.click(),

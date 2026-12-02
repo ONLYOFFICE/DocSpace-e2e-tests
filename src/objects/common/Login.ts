@@ -15,7 +15,7 @@ const USER_DISABLED_ERROR = "User disabled";
 const SOCIAL_PANEL_CLOSE_BUTTON = "aside_header_close_icon_button";
 const GOOGLE_SOCIAL_BUTTON = '[data-test-id="google-social-button"]';
 const LINKEDIN_SOCIAL_BUTTON = '[data-test-id="linkedin-button-wrapper"]';
-const ZOOM_SOCIAL_BUTTON = '[data-test-id="zoom-button-wrapper"]';
+const ZOOM_SOCIAL_BUTTON = "more-login-provider-item-zoom";
 const TWITTER_SOCIAL_BUTTON = "more-login-provider-item-twitter";
 const APPLE_SOCIAL_BUTTON = "more-login-provider-item-apple";
 const WEIXIN_SOCIAL_BUTTON = "more-login-provider-item-weixin";
@@ -100,7 +100,7 @@ export class Login extends BasePage {
     this.rememberMeCheckbox = page.locator(REMEMBER_ME_CHECKBOX);
     this.googleSocialButton = page.locator(GOOGLE_SOCIAL_BUTTON);
     this.linkedInSocialButton = page.locator(LINKEDIN_SOCIAL_BUTTON);
-    this.zoomSocialButton = page.locator(ZOOM_SOCIAL_BUTTON);
+    this.zoomSocialButton = page.getByTestId(ZOOM_SOCIAL_BUTTON);
     this.twitterSocialButton = page.getByTestId(TWITTER_SOCIAL_BUTTON);
     this.appleSocialButton = page.getByTestId(APPLE_SOCIAL_BUTTON);
     this.weixinSocialButton = page.getByTestId(WEIXIN_SOCIAL_BUTTON);
@@ -133,6 +133,18 @@ export class Login extends BasePage {
     this.languageCombobox = page
       .getByTestId("scroll-body")
       .getByTestId("language-combobox");
+  }
+
+  async activateEmailByLink(confirmLink: string) {
+    const [response] = await Promise.all([
+      this.page.waitForResponse(
+        (resp) =>
+          resp.request().method() === "PUT" &&
+          resp.url().includes("/api/2.0/people/activationstatus/"),
+      ),
+      this.page.goto(confirmLink, { waitUntil: "load" }),
+    ]);
+    expect(response.ok()).toBeTruthy();
   }
 
   async openLoginPage() {
