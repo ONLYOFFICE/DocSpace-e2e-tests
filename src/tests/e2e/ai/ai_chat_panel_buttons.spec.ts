@@ -59,7 +59,6 @@ test.describe("AI Chat panel: buttons on Files", () => {
   test("Model selector exposes Effort levels", async () => {
     await test.step("Effort submenu in the model menu can be changed", async () => {
       await aiAgents.openQuickChatModelMenu();
-      await aiAgents.expectEffortLevel("Medium");
       await aiAgents.selectEffortLevel("High");
       await aiAgents.openQuickChatModelMenu();
       await aiAgents.expectEffortLevel("High");

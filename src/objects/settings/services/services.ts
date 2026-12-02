@@ -304,6 +304,7 @@ class Services extends BasePage {
   }
 
   async checkDiskStorageSubscriptionSize(gb: string) {
+    await expect(this.buyButton).toBeHidden();
     await expect(
       this.page.getByText(`${gb} GB`, { exact: true }),
     ).toBeVisible();

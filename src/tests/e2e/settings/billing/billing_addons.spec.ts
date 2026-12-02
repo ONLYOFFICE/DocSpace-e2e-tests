@@ -207,7 +207,16 @@ test.describe("Billing: Add-ons - AI features, AI search, Docs Connect", () => {
 
     await test.step("Add-ons show the trial as active and locked", async () => {
       await services.open();
-      await services.expectDocsConnectTrialActive(30);
+      // The "30-day" trial actually runs one month (to the same date next
+      // month), so it is 28-31 days depending on the month.
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const trialEnd = new Date(today);
+      trialEnd.setMonth(trialEnd.getMonth() + 1);
+      const daysLeft = Math.round(
+        (trialEnd.getTime() - today.getTime()) / (24 * 60 * 60 * 1000),
+      );
+      await services.expectDocsConnectTrialActive(daysLeft);
     });
   });
 });
