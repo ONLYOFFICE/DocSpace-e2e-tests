@@ -30,10 +30,10 @@ test.describe("Plugins: Speech to text", () => {
       plugin: systemPlugins.speechToText,
       files: [SPEECH.path],
       // Recognition runs on an external service with this API key
-      configure: async (plugins) => {
-        await plugins.openSpeechToTextSettings();
-        await plugins.fillSpeechToTextToken();
-        await plugins.closePluginSettings();
+      configure: async (pluginSdk) => {
+        await pluginSdk.openPluginSettings(systemPlugins.speechToText);
+        await pluginSdk.fillSpeechToTextToken();
+        await pluginSdk.closePluginSettings();
       },
     });
     await files.open();

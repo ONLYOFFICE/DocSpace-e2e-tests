@@ -304,8 +304,8 @@ class Contacts extends BasePage {
     await this.dialog.checkDialogTitleExist("Change name");
   }
 
-  async openChangeEmailDialog() {
-    await this.table.openContextMenuByNameText(ADMIN_OWNER_NAME);
+  async openChangeEmailDialog(userName: string) {
+    await this.table.openContextMenuByNameText(userName);
     await this.table.clickContextMenuOption(ownerContextMenuOption.changeEmail);
     await this.dialog.checkDialogTitleExist("Change email");
   }
@@ -346,8 +346,8 @@ class Contacts extends BasePage {
     await this.removeToast(toastMessages.changesSaved);
   }
 
-  async sendChangeEmailInstructions(newEmail: string) {
-    await this.openChangeEmailDialog();
+  async sendChangeEmailInstructions(userName: string, newEmail: string) {
+    await this.openChangeEmailDialog(userName);
     await this.page.locator("#new-email").fill(newEmail);
     await this.page.getByRole("button", { name: "Send" }).click();
     await this.removeAllToast();

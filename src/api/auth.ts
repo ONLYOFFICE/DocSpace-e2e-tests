@@ -39,7 +39,7 @@ class Auth {
 
     if (!authResponse.ok()) {
       throw new Error(
-        `Authentication failed: ${authResponse.status()} - ${authBody.error || authBody.message}`,
+        `Authentication failed: ${authResponse.status()} - ${JSON.stringify(authBody.error ?? authBody.message)}`,
       );
     }
 
@@ -82,7 +82,7 @@ class Auth {
 
     if (!authResponse.ok()) {
       throw new Error(
-        `Authentication failed: ${authResponse.status()} - ${authBody.error || authBody.message}`,
+        `Authentication failed: ${authResponse.status()} - ${JSON.stringify(authBody.error ?? authBody.message)}`,
       );
     }
 

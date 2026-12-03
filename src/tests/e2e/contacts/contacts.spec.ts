@@ -88,8 +88,15 @@ test.describe(() => {
     });
   });
 
-  test("Send change email instructions", async () => {
-    await contacts.sendChangeEmailInstructions("newemail@test.com");
+  // A member's email: the owner's own one changes at once and the portal
+  // could not be deleted after the test
+  test("Send change email instructions", async ({ apiSdk }) => {
+    const { userData } = await apiSdk.profiles.addMember("owner", "User");
+    await contacts.open();
+    await contacts.sendChangeEmailInstructions(
+      `${userData.firstName} ${userData.lastName}`,
+      "newemail@test.com",
+    );
   });
 
   test("Send change password instructions", async () => {

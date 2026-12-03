@@ -63,8 +63,10 @@ export class WorkspaceApp extends BasePage {
     await expect(this.entry(plugin)).toHaveCount(shown ? 1 : 0);
   }
 
-  // On any Settings page, e.g. the Plugins tab the plugin was just uploaded on
+  // The entry is in the Settings sidebar, not in Developer Tools where the
+  // plugin is uploaded
   async expectEntryInSettingsSidebar(plugin: TWorkspaceAppPlugin) {
+    await this.navigateToSettings();
     await expect(this.entry(plugin)).toBeVisible();
   }
 
