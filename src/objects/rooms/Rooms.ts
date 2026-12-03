@@ -526,8 +526,7 @@ class MyRooms extends BasePage {
       }),
     ).not.toBeVisible();
   }
-  // Scoped to file name cells: the sidebar has its own "BETA" badge
-  // (Private rooms) with the same testid.
+  // Scoped to file name cells: other badges share the testid
   private get draftLabel() {
     return this.page
       .locator('[data-testid^="files-cell-name"]')

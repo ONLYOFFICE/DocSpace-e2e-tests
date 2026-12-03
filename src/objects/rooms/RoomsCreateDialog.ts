@@ -1,5 +1,4 @@
 import {
-  encryptionKeyDialog,
   roomCreateTitles,
   roomTemplateTitles,
   TRoomCreateTitles,
@@ -64,35 +63,12 @@ class RoomsCreateDialog extends BaseDialog {
     await expect(this.page.getByTestId(ROOM_NAME_INPUT)).toBeVisible();
   }
 
-  // Private rooms are end-to-end encrypted: picking that type on a portal with no
-  // key yet interrupts creation with this prompt. Its buttons share the generic
-  // "button" testid, so the dialog has to be found by its title.
-  private get encryptionKeyDialog() {
-    return this.page
-      .locator('[data-testid="modal-dialog"]')
-      .filter({ hasText: encryptionKeyDialog.title });
-  }
-
-  async checkEncryptionKeyRequiredExist() {
-    await expect(this.encryptionKeyDialog).toBeVisible();
-    await expect(
-      this.encryptionKeyDialog.getByText(encryptionKeyDialog.description, {
-        exact: false,
-      }),
-    ).toBeVisible();
-  }
-
-  // No disappearance assertion on purpose: modal-dialog is a shared container and
-  // keeps this dialog's markup after it closes, so "hidden" can't be asserted on
-  // it reliably.
-  async cancelEncryptionKey() {
-    await this.encryptionKeyDialog
-      .getByRole("button", { name: "Cancel" })
-      .click();
-  }
-
   async checkRoomTypeExist(roomType: TRoomCreateTitles) {
     await expect(this.dialog.getByText(roomType)).toBeVisible();
+  }
+
+  async checkRoomTypeNotExist(roomType: TRoomCreateTitles) {
+    await expect(this.dialog.getByText(roomType)).toHaveCount(0);
   }
 
   /** Picks a type without asserting the create form opened. */

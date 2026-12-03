@@ -389,6 +389,20 @@ class Security extends BasePage {
     return this.page.getByTestId("links_allow_existing");
   }
 
+  // Saved at once, without the Save button of the section
+  get encryptedRoomLinksToggle() {
+    return this.page.getByTestId("private_room_links_toggle");
+  }
+
+  async setEncryptedRoomLinks(enabled: boolean) {
+    const toggle = this.encryptedRoomLinksToggle;
+    await expect(toggle).toHaveAttribute("aria-checked", String(!enabled));
+    // The container itself has no size: the label takes the click
+    await toggle.locator("label").first().click();
+    await expect(toggle).toHaveAttribute("aria-checked", String(enabled));
+    await this.dismissToastSafely(toastMessages.settingsUpdated);
+  }
+
   get accessControlSaveButton() {
     return this.page.getByTestId("access_control_save_button");
   }
