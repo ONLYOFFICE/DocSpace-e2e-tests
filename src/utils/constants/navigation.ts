@@ -3,6 +3,7 @@ const apps = {
   files: "Files",
   rooms: "Rooms",
   forms: "Forms",
+  encryptedRooms: "Encrypted rooms",
   aiAgents: "AI Chat",
 } as const;
 
@@ -28,6 +29,10 @@ const formsSubItems = {
   trash: "Trash",
 } as const;
 
+const encryptedRoomsSubItems = {
+  archive: "Archive",
+} as const;
+
 // "AI Chat" itself opens the chat fullscreen over the Agents list; the
 // list is reached through its "Agents" sub-item.
 const aiAgentsSubItems = {
@@ -44,6 +49,7 @@ export {
   filesSubItems,
   roomsSubItems,
   formsSubItems,
+  encryptedRoomsSubItems,
   aiAgentsSubItems,
   TApp,
 };

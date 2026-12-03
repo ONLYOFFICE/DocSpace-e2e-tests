@@ -9,24 +9,18 @@ export const roomCreateTitles = {
   collaboration: "Collaboration room",
   virtualData: "Virtual Data Room",
   custom: "Custom room",
-  private: "Private Room",
+  // Offered only in the Encrypted rooms section, never in this list
+  encrypted: "Encrypted Room",
   fromTemplate: "From template",
 } as const;
 
-// Types the Rooms app creates without any extra setup. `private` is excluded on
-// purpose: it needs an end-to-end encryption key first, so it has its own test.
+// Types the Rooms app creates. An encrypted room is created in its own section.
 export const roomTypesCreatableFromRooms = [
   roomCreateTitles.public,
   roomCreateTitles.collaboration,
   roomCreateTitles.virtualData,
   roomCreateTitles.custom,
 ] as const;
-
-export const encryptionKeyDialog = {
-  title: "Encryption key required",
-  description:
-    "Private rooms use end-to-end encryption. To continue, you need an encryption key.",
-} as const;
 
 export const roomTemplateTitles = {
   fromTemplate: "Created from template of the public room",

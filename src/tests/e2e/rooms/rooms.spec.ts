@@ -27,6 +27,9 @@ test.describe("Rooms", () => {
 
     await test.step("Toolbar button opens the room type list", async () => {
       await myRooms.openCreateRoomDialog(roomDialogSource.navigation);
+      await myRooms.roomsCreateDialog.checkRoomTypeNotExist(
+        roomCreateTitles.encrypted,
+      );
       await myRooms.roomsCreateDialog.close();
     });
 
@@ -64,17 +67,6 @@ test.describe("Rooms", () => {
       );
       await myRooms.roomsCreateDialog.close();
     });
-  });
-
-  // Skipped: Private rooms are hidden from the UI for now and will be brought
-  // back later. Re-enable (remove .skip) once the type returns.
-  test.skip("Private room requires an encryption key", async () => {
-    await myRooms.openWithoutEmptyCheck();
-    await myRooms.openCreateRoomDialog(roomDialogSource.navigation);
-
-    await myRooms.roomsCreateDialog.clickRoomType(roomCreateTitles.private);
-    await myRooms.roomsCreateDialog.checkEncryptionKeyRequiredExist();
-    await myRooms.roomsCreateDialog.cancelEncryptionKey();
   });
 
   test("Create all room types", async () => {
