@@ -146,6 +146,7 @@ const toastMessages = {
 
 const samplePluginZip = {
   path: "data/plugins/SDK info_0.0.5.zip",
+  name: "sdk-info",
 } as const;
 
 export {

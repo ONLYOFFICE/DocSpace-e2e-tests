@@ -1,5 +1,5 @@
 // System plugins shipped with DocSpace: the name is the `plugin_<name>` testid
-// suffix on Settings > Integration > Plugins.
+// suffix on Developer Tools > Plugin SDK.
 export const systemPlugins = {
   bookReader: "book-reader",
   codemirror: "codemirror",

@@ -9,8 +9,6 @@ const ITEM_TEXT = 'span[class*="NavMenu-module__itemText"]';
 const SUB_ITEM_LIST = '[class*="subItemsInner"] > li';
 const SUB_ITEM_BUTTON = '[class*="NavMenu-module__subItem--"]';
 const SUB_ITEM_TEXT = 'span[class*="NavMenu-module__subItemText"]';
-const EXPAND_BUTTON =
-  '> [class*="itemWrapper"] > [data-testid^="nav-menu-expand-"]';
 const ACTIVE_CLASS = /NavMenu-module__active/;
 const BACK_BUTTON = `${ARTICLE_CONTAINER} [class*="articleHeader"]`;
 const DEV_TOOLS_BAR = "dev-tools-bar";
@@ -80,25 +78,23 @@ class AppsSidebar {
     return this.subItemRow(app, item).getByTestId(BADGE);
   }
 
-  /** Chevron of an app row (shown in place of the icon on hover) - only toggles its sub-items. */
-  expandButton(name: string): Locator {
-    return this.itemRow(name).locator(EXPAND_BUTTON);
-  }
-
   /**
    * Clicks a top-level item. Works for apps in the main rail and for the flat
    * portal-settings rail.
    *
-   * An app's label toggles: when the app is expanded a click only collapses
-   * it (even from inside a room), when collapsed it opens the app root and
-   * expands it. So an expanded app is collapsed by its chevron first.
+   * The label of an expanded active app only collapses it (the chevron is
+   * hidden on screens without hover), so the next click opens the app root.
    */
   async navigate(name: string) {
     const button = this.itemButton(name);
     await expect(button).toBeVisible();
 
-    if ((await button.getAttribute("aria-expanded")) === "true") {
-      await this.expandButton(name).click();
+    const expanded = (await button.getAttribute("aria-expanded")) === "true";
+    const active = ACTIVE_CLASS.test(
+      (await button.getAttribute("class")) ?? "",
+    );
+    if (expanded && active) {
+      await button.click();
       await expect(button).toHaveAttribute("aria-expanded", "false");
     }
 

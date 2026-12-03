@@ -31,10 +31,10 @@ test.describe("Plugins: PDF converter", () => {
       plugin: systemPlugins.pdfConverter,
       files: [DOCX.path],
       // The converter calls an external service with this API key
-      configure: async (plugins) => {
-        await plugins.openPdfConverterSettings();
-        await plugins.fillPdfConverterToken();
-        await plugins.closePluginSettings();
+      configure: async (pluginSdk) => {
+        await pluginSdk.openPluginSettings(systemPlugins.pdfConverter);
+        await pluginSdk.fillPdfConverterToken();
+        await pluginSdk.closePluginSettings();
       },
     });
     await files.open();
